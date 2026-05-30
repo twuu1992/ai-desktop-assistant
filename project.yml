@@ -1,0 +1,37 @@
+name: DesktopAssistant
+
+options:
+  bundleIdPrefix: com.tonyw
+  deploymentTarget:
+    macOS: "13.0"
+
+targets:
+  DesktopAssistant:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/DesktopAssistant
+    info:
+      path: Sources/DesktopAssistant/Info.plist
+      properties:
+        CFBundleDisplayName: Desktop Assistant
+        LSUIElement: true          # hides dock icon — menu bar only
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tonyw.DesktopAssistant
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        CODE_SIGN_IDENTITY: "DesktopAssistant Dev"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: "NO"
+schemes:
+  DesktopAssistant:
+    build:
+      targets:
+        DesktopAssistant: all
+      preActions:
+        - name: Setup Code Signing Certificate
+          script: |
+            export PATH="$PATH:/usr/bin:/bin"
+            bash "${SRCROOT}/scripts/setup_codesign.sh"
+          settingsTarget: DesktopAssistant
